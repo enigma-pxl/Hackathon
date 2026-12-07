@@ -7,8 +7,57 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 24px;
   background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, magenta);
   font-family: "Comic Sans MS", "Comic Sans", cursive;
+}
+
+/* Desktop: market + news on the left, the original window in the middle,
+   weather on the right. Narrow screens stack everything. */
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(340px, 420px) minmax(0, 1fr) minmax(280px, 330px);
+  grid-template-areas: "left center right";
+  gap: 24px;
+  width: 100%;
+  max-width: 1500px;
+  height: calc(100vh - 48px);
+  min-height: 640px;
+}
+
+.left {
+  grid-area: left;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 0;
+}
+
+.center {
+  grid-area: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.right {
+  grid-area: right;
+  align-self: start;
+}
+
+@media (max-width: 1080px) {
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "center" "right" "left";
+    height: auto;
+    max-width: 560px;
+  }
+
+  /* A fixed height lets the news flow scroll inside its window. */
+  .left {
+    height: 900px;
+  }
 }
 
 .window {
