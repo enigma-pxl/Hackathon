@@ -1,0 +1,78 @@
+/* Ported from landing.html. The original styled <body>; Next.js owns <body>
+   in app/layout.tsx, so those rules live on the full-screen .screen wrapper. */
+
+.screen {
+  flex: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, magenta);
+  font-family: "Comic Sans MS", "Comic Sans", cursive;
+}
+
+.window {
+  width: 420px;
+  max-width: calc(100vw - 32px);
+  border-radius: 8px;
+  border: 1px solid #1a3f6b;
+  background: #fff;
+  color: #000;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.title {
+  background: linear-gradient(180deg, #a0c8f0 0%, #5a8cc8 48%, #285aa0 52%, #6eaae6 100%);
+  color: #fff;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  font-size: 13px;
+  padding: 6px 8px;
+  text-shadow: 0 0 4px #000;
+  display: flex;
+  justify-content: space-between;
+}
+
+.x {
+  background: linear-gradient(180deg, #f0b0a0, #c03018);
+  border: 1px solid #234;
+  border-radius: 3px;
+  padding: 0 10px;
+  font-weight: bold;
+}
+
+.content {
+  padding: 30px;
+  text-align: center;
+}
+
+.heading {
+  font-size: 56px;
+  font-weight: bold; /* Tailwind's base reset removes the browser's bold h1 */
+  line-height: normal;
+  margin: 0;
+  background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, magenta, red);
+  background-size: 400% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbow 2s linear infinite;
+}
+
+@keyframes rainbow {
+  to {
+    background-position: 400% 0;
+  }
+}
+
+.blink {
+  margin: 1em 0; /* browser default <p> margin, removed by Tailwind's reset */
+  color: #ff00ff;
+  animation: blink 0.7s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    visibility: hidden;
+  }
+}
