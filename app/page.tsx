@@ -1,3 +1,5 @@
+import Landing from "@/components/landing/Landing";
+
 export default function Home() {
-  return <p>Hello World.</p>;
+  return <Landing />;
 }
