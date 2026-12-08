@@ -9,6 +9,7 @@ import { SAMPLE_REPORT } from "@/lib/sample";
 import { REPORT_KEY, type Report } from "@/lib/types";
 import { Footer, Header, Logo, PageShell } from "./Header";
 import { useLang } from "./LangProvider";
+import PestelPanel from "./PestelPanel";
 import { CheckIcon, Plane, RAG_STYLE, ScoreRing, SeverityPill, Stamp, StatusPill } from "./ui";
 
 function hostOf(url: string) {
@@ -95,6 +96,7 @@ export default function ReportView() {
           <nav className="flex flex-wrap gap-1 rounded-full bg-paper p-1 text-[13px] font-semibold">
             {(
               [
+                ["#pestel", "PESTEL"],
                 ["#laws", t("r.lawMap")],
                 ["#site", t("r.website")],
                 ["#news", t("r.news")],
@@ -205,6 +207,8 @@ export default function ReportView() {
             <p className="mt-3 text-[15.5px] leading-relaxed text-ink/75">{r.overview}</p>
           </div>
         )}
+
+        <PestelPanel r={r} lang={lang} />
 
         {/* Law map */}
         <Section id="laws" title={t("r.lawMap")} sub={t("r.lawMapSub")}>

@@ -11,6 +11,31 @@ Hackathon MVP. Enter your website, answer 7 quick questions (pre-filled by AI), 
 
 No login, no database. EN / LT interface. The report is stored in the browser (`localStorage`).
 
+
+**Challenge:** I1 · One way of working, many cultures. Live app: https://hackathon-khaki-sigma.vercel.app/
+
+## Course model inside the app: PESTEL + general vs task environment
+
+Open any report (try the sample: `/report?sample=1`) and click **PESTEL** in the report menu. The **PESTEL scan** panel
+places every law-map area under a factor (Political, Economic, Sociocultural, Technological, Environmental, Legal) and colours
+each factor red/amber/green by its worst area. Below it, the report separates the **general environment** (laws, regulators,
+news: Law map + Watch) from the **task environment** (your website, customers, payments: Website check + Scan).
+Code: `components/PestelPanel.tsx`.
+
+## Build log
+
+- **First prompt:** build CLRRD, where a Lithuanian company enters its website, confirms a few pre-filled answers, picks a
+  destination country and gets a clearance report (law map, website fixes, news, action plan, PDF).
+- **Three biggest changes:**
+  1. Replaced the test / Hello World page with the full CLRRD flow (scan, 7 questions, live research, report).
+  2. Moved the clearance score out of the AI into code (`lib/score.ts`) so it is consistent and explainable.
+  3. Added the PESTEL panel so the course model is visible inside the report.
+- **What the AI got wrong and how we fixed it:** the AI gave a different score every run, so we compute it in code; it sometimes
+  cited weak sources, so the prompts prefer official registries (EUR-Lex, national gazettes, regulators); long research calls
+  timed out on Vercel, so we set `maxDuration` per route and run laws / news / site check in parallel with model fallback.
+- **Course model and where the user sees it:** PESTEL (sociocultural + legal) and general vs task environment, in the
+  **PESTEL scan** panel at the top of every report, above the law map.
+
 ## Run it locally
 
 ```powershell
